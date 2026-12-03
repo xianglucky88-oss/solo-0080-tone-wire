@@ -1,8 +1,27 @@
-dist/
+# Build output and coverage
+/dist/
+/build/
+/coverage/
+*.tsbuildinfo
+
+# Local dependencies, caches, and logs
 node_modules/
+.npm/
+.cache/
+*.log
+
+# Local environment and package credentials
 .env
 .env.*
+.envrc
+.direnv/
+.npmrc
 !.env.example
-*.log
-coverage/
+!.env.*.example
+
+# Editor and operating system files
+.vscode/
+.idea/
 .DS_Store
+Thumbs.db
+*.swp
