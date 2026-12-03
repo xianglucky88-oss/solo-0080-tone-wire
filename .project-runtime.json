@@ -1,0 +1,51 @@
+{
+  "project_shape": "frontend",
+  "source_extensions": [
+    ".js"
+  ],
+  "build_command": "npm run build",
+  "run_command": "npm start",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "bits",
+      "command": "npm run demo -- bits"
+    },
+    {
+      "workflow_id": "oscillator",
+      "command": "npm run demo -- oscillator"
+    },
+    {
+      "workflow_id": "wave",
+      "command": "npm run demo -- wave"
+    },
+    {
+      "workflow_id": "offset",
+      "command": "npm run demo -- offset"
+    },
+    {
+      "workflow_id": "sync",
+      "command": "npm run demo -- sync"
+    },
+    {
+      "workflow_id": "silence",
+      "command": "npm run demo -- silence"
+    },
+    {
+      "workflow_id": "truncated",
+      "command": "npm run demo -- truncated"
+    },
+    {
+      "workflow_id": "checksum",
+      "command": "npm run demo -- checksum"
+    },
+    {
+      "workflow_id": "uncertain",
+      "command": "npm run demo -- uncertain"
+    },
+    {
+      "workflow_id": "diagnostic",
+      "command": "npm run demo -- diagnostic"
+    }
+  ]
+}

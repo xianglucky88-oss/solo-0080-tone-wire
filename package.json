@@ -1,0 +1,14 @@
+{
+  "name": "solo-0080-tone-wire",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node tools/build.js",
+    "start": "node tools/serve.js",
+    "demo": "node tools/demo.js"
+  }
+}

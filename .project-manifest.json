@@ -1,0 +1,298 @@
+{
+  "name": "solo-0080-tone-wire",
+  "project_shape": "frontend",
+  "workflows": [
+    {
+      "id": "bits",
+      "name": "发码",
+      "entry": "ui/app.js",
+      "steps": [
+        "发码",
+        "长度、正文和校验按高位起依次成帧"
+      ],
+      "success": "长度、正文和校验按高位起依次成帧",
+      "failure": "载荷按 UTF-8 字节上限裁决",
+      "verification": "npm run demo -- bits",
+      "module_ids": [
+        "payload",
+        "frame",
+        "bits",
+        "crc"
+      ]
+    },
+    {
+      "id": "oscillator",
+      "name": "合成波形",
+      "entry": "ui/app.js",
+      "steps": [
+        "合成波形",
+        "双频符号合成为有限振幅采样"
+      ],
+      "success": "双频符号合成为有限振幅采样",
+      "failure": "补零时长和发声幅度有输入边界",
+      "verification": "npm run demo -- oscillator",
+      "module_ids": [
+        "frame",
+        "oscillator",
+        "padding",
+        "source"
+      ]
+    },
+    {
+      "id": "wave",
+      "name": "WAV 往返",
+      "entry": "ui/app.js",
+      "steps": [
+        "WAV 往返",
+        "RIFF 元数据和实际样帧相符"
+      ],
+      "success": "RIFF 元数据和实际样帧相符",
+      "failure": "拒绝不合规采样率或导出损坏的数据块",
+      "verification": "npm run demo -- wave",
+      "module_ids": [
+        "source",
+        "wave-write",
+        "wave-read",
+        "wave-chunks"
+      ]
+    },
+    {
+      "id": "offset",
+      "name": "抵消偏置",
+      "entry": "ui/app.js",
+      "steps": [
+        "抵消偏置",
+        "存在直流偏置仍恢复同一消息"
+      ],
+      "success": "存在直流偏置仍恢复同一消息",
+      "failure": "根据绝对振幅保留静音识别",
+      "verification": "npm run demo -- offset",
+      "module_ids": [
+        "center",
+        "receiver",
+        "decision",
+        "quadrature"
+      ]
+    },
+    {
+      "id": "sync",
+      "name": "定位前导",
+      "entry": "ui/app.js",
+      "steps": [
+        "定位前导",
+        "样点级细化起点并读出后续正文"
+      ],
+      "success": "样点级细化起点并读出后续正文",
+      "failure": "接受范围以录音前两秒为界",
+      "verification": "npm run demo -- sync",
+      "module_ids": [
+        "sync",
+        "leader-score",
+        "decisions",
+        "receiver"
+      ]
+    },
+    {
+      "id": "silence",
+      "name": "辨认静音",
+      "entry": "ui/app.js",
+      "steps": [
+        "辨认静音",
+        "纯静音没有可交付正文"
+      ],
+      "success": "纯静音没有可交付正文",
+      "failure": "近零振幅不会被比值裁决成有效符号",
+      "verification": "npm run demo -- silence",
+      "module_ids": [
+        "receiver",
+        "sync",
+        "decision",
+        "quadrature"
+      ]
+    },
+    {
+      "id": "truncated",
+      "name": "截断诊断",
+      "entry": "ui/app.js",
+      "steps": [
+        "截断诊断",
+        "缺尾时返回截断"
+      ],
+      "success": "缺尾时返回截断",
+      "failure": "截断时不交付已部分读到的正文",
+      "verification": "npm run demo -- truncated",
+      "module_ids": [
+        "packet-reader",
+        "byte-reader",
+        "decision",
+        "receiver"
+      ]
+    },
+    {
+      "id": "checksum",
+      "name": "校验包",
+      "entry": "ui/app.js",
+      "steps": [
+        "校验包",
+        "正文改位后报告 CRC 不符"
+      ],
+      "success": "正文改位后报告 CRC 不符",
+      "failure": "校验失败无正文进入导出",
+      "verification": "npm run demo -- checksum",
+      "module_ids": [
+        "packet-reader",
+        "crc",
+        "bits",
+        "receiver"
+      ]
+    },
+    {
+      "id": "uncertain",
+      "name": "低置信度",
+      "entry": "ui/app.js",
+      "steps": [
+        "低置信度",
+        "符号窗内失音报告不确定"
+      ],
+      "success": "符号窗内失音报告不确定",
+      "failure": "符号总数以真正检查过的前缀为准",
+      "verification": "npm run demo -- uncertain",
+      "module_ids": [
+        "byte-reader",
+        "decision",
+        "quadrature",
+        "receiver"
+      ]
+    },
+    {
+      "id": "diagnostic",
+      "name": "导出包证据",
+      "entry": "ui/app.js",
+      "steps": [
+        "导出包证据",
+        "诊断记录起点、置信度和两个校验值"
+      ],
+      "success": "诊断记录起点、置信度和两个校验值",
+      "failure": "校验与正文显示基于同一次译码",
+      "verification": "npm run demo -- diagnostic",
+      "module_ids": [
+        "receiver",
+        "statistics",
+        "packet-reader",
+        "payload"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "bits",
+      "path": "modem/bits.js"
+    },
+    {
+      "id": "byte-reader",
+      "path": "modem/byte-reader.js"
+    },
+    {
+      "id": "center",
+      "path": "modem/center.js"
+    },
+    {
+      "id": "crc",
+      "path": "modem/crc.js"
+    },
+    {
+      "id": "decision",
+      "path": "modem/decision.js"
+    },
+    {
+      "id": "decisions",
+      "path": "modem/decisions.js"
+    },
+    {
+      "id": "frame",
+      "path": "modem/frame.js"
+    },
+    {
+      "id": "leader-score",
+      "path": "modem/leader-score.js"
+    },
+    {
+      "id": "oscillator",
+      "path": "modem/oscillator.js"
+    },
+    {
+      "id": "packet-reader",
+      "path": "modem/packet-reader.js"
+    },
+    {
+      "id": "padding",
+      "path": "modem/padding.js"
+    },
+    {
+      "id": "payload",
+      "path": "modem/payload.js"
+    },
+    {
+      "id": "profile",
+      "path": "modem/profile.js"
+    },
+    {
+      "id": "quadrature",
+      "path": "modem/quadrature.js"
+    },
+    {
+      "id": "receiver",
+      "path": "modem/receiver.js"
+    },
+    {
+      "id": "source",
+      "path": "modem/source.js"
+    },
+    {
+      "id": "statistics",
+      "path": "modem/statistics.js"
+    },
+    {
+      "id": "sync",
+      "path": "modem/sync.js"
+    },
+    {
+      "id": "wave-chunks",
+      "path": "modem/wave-chunks.js"
+    },
+    {
+      "id": "wave-read",
+      "path": "modem/wave-read.js"
+    },
+    {
+      "id": "wave-tags",
+      "path": "modem/wave-tags.js"
+    },
+    {
+      "id": "wave-write",
+      "path": "modem/wave-write.js"
+    },
+    {
+      "id": "pcm-format",
+      "path": "modem/pcm-format.js"
+    },
+    {
+      "id": "pcm-samples",
+      "path": "modem/pcm-samples.js"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "bits",
+      "oscillator",
+      "wave",
+      "offset",
+      "sync",
+      "silence",
+      "truncated",
+      "checksum",
+      "uncertain",
+      "diagnostic"
+    ]
+  }
+}

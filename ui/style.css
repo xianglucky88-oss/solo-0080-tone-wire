@@ -1,0 +1,12 @@
+body { margin: 0; background: #05151b; color: #dcefe9; font: 16px system-ui; }
+main { margin: auto; max-width: 780px; padding: 24px; }
+h1 { font-size: clamp(2rem, 6vw, 3.6rem); letter-spacing: .06em; margin: .4em 0; }
+section { padding: 20px; border: 1px solid #41635f; }
+.send { display: flex; flex-wrap: wrap; gap: 12px; background: #102a31; }
+.receiver { display: grid; gap: 14px; background: #16282e; margin-top: 12px; }
+input, button { color: inherit; background: #1a3940; border: 1px solid #688e88; border-radius: 4px; padding: .45em; }
+button { justify-self: start; cursor: pointer; }
+input[type=number] { width: 4em; }
+canvas, audio { width: 100%; }
+pre { color: #90e5d6; white-space: pre-wrap; overflow-wrap: anywhere; }
+#error { color: #ffc47c; margin: 0; }
