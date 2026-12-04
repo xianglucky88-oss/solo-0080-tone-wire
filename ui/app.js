@@ -14,7 +14,7 @@ function load(bytes) {
   el('diag').disabled = false;
 }
 function make() {
-  generated = transmit(el('message').value, { gain: Number(el('gain').value) });
+  generated = transmit(el('message').value, { gain: Number(el('gain').value), guarded: el('format').value !== 'legacy' });
   load(generated.wave);
   el('save').disabled = false;
 }

@@ -201,6 +201,10 @@
       "path": "modem/crc.js"
     },
     {
+      "id": "redundancy",
+      "path": "modem/redundancy.js"
+    },
+    {
       "id": "decision",
       "path": "modem/decision.js"
     },
