@@ -9,6 +9,10 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "demo": "node tools/demo.js"
+    "demo": "node tools/demo.js",
+    "verify": "node tools/verify-recordings.js",
+    "selfcheck": "node tools/selfcheck.js",
+    "test": "node tools/selfcheck.js",
+    "decode": "node tools/decode-file.js"
   }
 }

@@ -27,7 +27,7 @@ el('file').onchange = async event => {
   });
   event.target.value = '';
 };
-el('diag').onclick = () => download(JSON.stringify({ status: latest.status, payload: latest.payload, ...latest.diagnostics }, null, 2), 'application/json', 'tone-receipt.json');
+el('diag').onclick = () => download(JSON.stringify({ status: latest.status, payload: latest.payload, candidates: latest.candidates ?? [], ...latest.diagnostics }, null, 2), 'application/json', 'tone-receipt.json');
 el('save').onclick = () => download(generated.wave, 'audio/wav', 'tone-wire.wav');
 async function attempt(action) {
   el('error').textContent = '';
