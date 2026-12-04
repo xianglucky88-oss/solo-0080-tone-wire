@@ -12,7 +12,7 @@ function decode(wave) { const { status, payload, diagnostics } = receive(wave); 
 export const scenarios = {
   bits() { const bits = frameBits(textBytes(input)); return { leader: bits.slice(0, 16), symbols: bits.length }; },
   oscillator() { const { samples } = generated(); return { length: samples.length, peak: samples.reduce((m, x) => Math.max(m, Math.abs(x)), 0) }; },
-  wave() { const clip = generated(); return { bytes: clip.wave.byteLength, decodedFrames: readWave(clip.wave).length }; },
+  wave() { const clip = generated(); return { bytes: clip.wave.byteLength, decodedFrames: readWave(clip.wave).tracks[0].length }; },
   offset() { return decode(writeWave(generated().samples.map(x => x * .7 + .22))); },
   sync() { return decode(generated().wave); },
   silence() { return decode(writeWave(new Float32Array(4000))); },

@@ -9,7 +9,7 @@ let generated, latest;
 function load(bytes) {
   latest = receive(bytes);
   offerPlayback(el('player'), bytes);
-  drawWave(el('scope'), latest.samples, latest.diagnostics.start);
+  drawWave(el('scope'), latest.tracks, latest.diagnostics);
   showResult(el('result'), latest);
   el('diag').disabled = false;
 }
@@ -22,12 +22,18 @@ el('encode').onclick = () => attempt(make);
 el('file').onchange = async event => {
   const file = event.target.files[0];
   if (file) await attempt(() => {
-    if (file.size > 1024 * 1024) throw Error('音频文件不得超过 1 MiB');
+    if (file.size > 2 * 1024 * 1024) throw Error('音频文件不得超过 2 MiB');
     return file.arrayBuffer().then(load);
   });
   event.target.value = '';
 };
-el('diag').onclick = () => download(JSON.stringify({ status: latest.status, payload: latest.payload, ...latest.diagnostics }, null, 2), 'application/json', 'tone-receipt.json');
+el('diag').onclick = () => download(JSON.stringify({
+  status: latest.status,
+  channels: latest.channels,
+  payload: latest.payload,
+  interpretations: latest.interpretations ?? [],
+  diagnostics: latest.diagnostics
+}, null, 2), 'application/json', 'tone-receipt.json');
 el('save').onclick = () => download(generated.wave, 'audio/wav', 'tone-wire.wav');
 async function attempt(action) {
   el('error').textContent = '';

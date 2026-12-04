@@ -4,3 +4,7 @@ export const TONES = [1200, 2200];
 export const MAX_PAYLOAD = 120;
 export const LEADER = [1,0,1,0,1,0,1,0, 1,1,0,1,0,0,1,1];
 export const MAX_RECORDING = RATE * 14;
+export const LEVEL_MIN = 0.0004;
+export const CONFIDENCE_MIN = 0.46;
+export const SILENCE_RMS = 0.002;
+export const MAX_OFFSET = 16;
