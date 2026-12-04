@@ -1,3 +1,12 @@
 <!doctype html><html lang="zh-CN"><head><base href="/ui/"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>耳线检波</title><link rel="stylesheet" href="style.css"></head><body>
-<main><h1>耳线检波</h1><section class="send"><label>测试正文 <input id="message" value="站点 04 · 收到请复核"></label><label>振幅 <input id="gain" type="number" min=".05" max="1" step=".05" value=".65"></label><button id="encode">发测试音</button><button id="save">下载测试音</button></section>
-<section class="receiver"><label>导入 8 kHz 单声道录音 <input id="file" type="file" accept="audio/wav,.wav"></label><audio id="player" controls></audio><canvas id="scope" width="760" height="148" aria-label="录音波形及前导起点"></canvas><div id="result"><h2></h2><p></p><pre></pre></div><button id="diag" disabled>导出接收诊断</button><p id="error" role="status"></p></section></main><script type="module" src="app.js"></script></body></html>
+<main><h1>耳线检波</h1><section class="send">
+<label>测试正文 <input id="message" value="站点 04 · 收到请复核"></label>
+<label>发送格式
+<select id="format"><option value="legacy" selected>原格式（无前导导频，1200 / 2200 Hz）</option><option value="pilot">可校准导频新格式（双导频＋整数偏移）</option></select>
+</label>
+<label class="offset-field">整数偏移 Hz <input id="offset" type="number" min="-80" max="80" step="1" value="0" disabled><span class="hint">−80…+80，含 0；整条报文两支音同偏</span></label>
+<label>振幅 <input id="gain" type="number" min=".05" max="1" step=".05" value=".65"></label>
+<button id="encode">发测试音</button><button id="save">下载测试音</button>
+<p id="format-hint" class="format-hint" hidden>新格式在原前导之前依次加入：本次零位音（1200＋偏移）4 符号 → 1 符号静音 → 本次一位音（2200＋偏移）4 符号 → 1 符号静音，随后仍是原前导、长度、正文与 CRC。接收端从两段导频实测偏移，容差内按共同整数偏移解码。</p>
+</section>
+<section class="receiver"><label>导入 8 kHz 单声道录音 <input id="file" type="file" accept="audio/wav,.wav"></label><audio id="player" controls></audio><canvas id="scope" width="760" height="148" aria-label="录音波形、导频起点及前导起点"></canvas><div id="result"><h2></h2><p></p><pre></pre></div><button id="diag" disabled>导出接收诊断</button><p id="error" role="status"></p></section></main><script type="module" src="app.js"></script></body></html>

@@ -9,6 +9,8 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "demo": "node tools/demo.js"
+    "demo": "node tools/demo.js",
+    "pilot-check": "node tools/pilot-check.js",
+    "pilot-samples": "node tools/pilot-samples.js"
   }
 }

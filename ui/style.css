@@ -3,10 +3,16 @@ main { margin: auto; max-width: 780px; padding: 24px; }
 h1 { font-size: clamp(2rem, 6vw, 3.6rem); letter-spacing: .06em; margin: .4em 0; }
 section { padding: 20px; border: 1px solid #41635f; }
 .send { display: flex; flex-wrap: wrap; gap: 12px; background: #102a31; }
+.send label { display: flex; flex-wrap: wrap; align-items: center; gap: .45em; }
 .receiver { display: grid; gap: 14px; background: #16282e; margin-top: 12px; }
-input, button { color: inherit; background: #1a3940; border: 1px solid #688e88; border-radius: 4px; padding: .45em; }
+input, button, select { color: inherit; background: #1a3940; border: 1px solid #688e88; border-radius: 4px; padding: .45em; font: inherit; }
 button { justify-self: start; cursor: pointer; }
-input[type=number] { width: 4em; }
+button:disabled { opacity: .5; cursor: default; }
+input[type=number] { width: 4.5em; }
+input:disabled, select:disabled { opacity: .55; }
+.offset-field .hint { flex-basis: 100%; color: #8fb8b0; font-size: .82rem; }
+.format-hint { flex-basis: 100%; margin: 0; color: #9ec7c0; font-size: .86rem; line-height: 1.55; }
 canvas, audio { width: 100%; }
-pre { color: #90e5d6; white-space: pre-wrap; overflow-wrap: anywhere; }
+#result p { white-space: pre-line; margin: 0; line-height: 1.6; }
+pre { color: #90e5d6; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
 #error { color: #ffc47c; margin: 0; }

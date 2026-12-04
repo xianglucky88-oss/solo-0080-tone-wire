@@ -1,8 +1,9 @@
 import { decision } from './decision.js';
-export function decisionCache(samples) {
+export function decisionCache(samples, offset = 0) {
   const cache = new Map();
   return start => {
-    if (!cache.has(start)) cache.set(start, decision(samples, start));
-    return cache.get(start);
+    const key = `${offset}:${start}`;
+    if (!cache.has(key)) cache.set(key, decision(samples, start, offset));
+    return cache.get(key);
   };
 }
