@@ -181,6 +181,31 @@
         "packet-reader",
         "payload"
       ]
+    },
+    {
+      "id": "reel",
+      "name": "整条录音抄录",
+      "entry": "ui/app.js",
+      "steps": [
+        "整卷多数据块 WAV 按录制顺序接续为连续绝对样点",
+        "前导可从任意样点开始，逐条做到 CRC 末端校验",
+        "按最大条数、起点最早与争议分支规则切分并导出块坐标证据"
+      ],
+      "success": "核对卷中跨块报文、长度合规坏校验前导、首尾相接同文两条、长报文内嵌异文短报文均被正确裁决",
+      "failure": "任一块读不到即整体失败不交付剩余；未校验报文不参加切分也不跳过真前导；争议正文与区间不直接计收到",
+      "verification": "npm run reel-check",
+      "module_ids": [
+        "wave-reel",
+        "wave-reel-write",
+        "reel-map",
+        "reel-scan",
+        "reel-segment",
+        "reel",
+        "wave-chunks",
+        "pcm-format",
+        "packet-reader",
+        "profile"
+      ]
     }
   ],
   "modules": [
@@ -279,6 +304,30 @@
     {
       "id": "pcm-samples",
       "path": "modem/pcm-samples.js"
+    },
+    {
+      "id": "wave-reel",
+      "path": "modem/wave-reel.js"
+    },
+    {
+      "id": "wave-reel-write",
+      "path": "modem/wave-reel-write.js"
+    },
+    {
+      "id": "reel-map",
+      "path": "modem/reel-map.js"
+    },
+    {
+      "id": "reel-scan",
+      "path": "modem/reel-scan.js"
+    },
+    {
+      "id": "reel-segment",
+      "path": "modem/reel-segment.js"
+    },
+    {
+      "id": "reel",
+      "path": "modem/reel.js"
     }
   ],
   "complexity": {
@@ -292,7 +341,8 @@
       "truncated",
       "checksum",
       "uncertain",
-      "diagnostic"
+      "diagnostic",
+      "reel"
     ]
   }
 }

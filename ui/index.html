@@ -1,3 +1,51 @@
-<!doctype html><html lang="zh-CN"><head><base href="/ui/"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>耳线检波</title><link rel="stylesheet" href="style.css"></head><body>
-<main><h1>耳线检波</h1><section class="send"><label>测试正文 <input id="message" value="站点 04 · 收到请复核"></label><label>振幅 <input id="gain" type="number" min=".05" max="1" step=".05" value=".65"></label><button id="encode">发测试音</button><button id="save">下载测试音</button></section>
-<section class="receiver"><label>导入 8 kHz 单声道录音 <input id="file" type="file" accept="audio/wav,.wav"></label><audio id="player" controls></audio><canvas id="scope" width="760" height="148" aria-label="录音波形及前导起点"></canvas><div id="result"><h2></h2><p></p><pre></pre></div><button id="diag" disabled>导出接收诊断</button><p id="error" role="status"></p></section></main><script type="module" src="app.js"></script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <base href="/ui/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>耳线检波</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>耳线检波</h1>
+  <section class="send">
+    <label>测试正文 <input id="message" value="站点 04 · 收到请复核"></label>
+    <label>振幅 <input id="gain" type="number" min=".05" max="1" step=".05" value=".65"></label>
+    <button id="encode">发测试音</button>
+    <button id="save">下载测试音</button>
+  </section>
+  <section class="receiver">
+    <label>导入 8 kHz 单声道录音 <input id="file" type="file" accept="audio/wav,.wav"></label>
+    <audio id="player" controls></audio>
+    <canvas id="scope" width="760" height="148" aria-label="录音波形及前导起点"></canvas>
+    <div id="result"><h2></h2><p></p><pre></pre></div>
+    <button id="diag" disabled>导出接收诊断</button>
+    <p id="error" role="status"></p>
+  </section>
+  <section class="reel">
+    <h2>整条录音抄录（多数据块卷）</h2>
+    <p class="hint">
+      导入录音笔在一个 WAV 内按录制顺序写出的<strong>多个完整 data 块</strong>：沿用 8 kHz 单声道 PCM16、
+      80 样点每符号、1200/2200 Hz 判位与原帧校验，块顺序接续为连续绝对样点，合计不超过 14 秒。
+      前导可从任意样点开始，不要求报文间静音；仅前导到校验末端全部有效的报文参加切分，
+      按条数最多、起点最早与争议分支规则给出抄录。单个数据块的普通录音请使用上方原接收入口。
+    </p>
+    <label class="file-label">导入整卷多块 WAV <input id="reel-file" type="file" accept="audio/wav,.wav"></label>
+    <canvas id="reel-scope" width="760" height="220" aria-label="整卷波形、数据块接缝与报文占用区间"></canvas>
+    <div id="reel-result">
+      <h2>整卷抄录</h2>
+      <p>选择含多个数据块的 WAV 后，这里显示连续绝对样点上的全部切分、确认报文与争议分支。</p>
+    </div>
+    <div class="reel-actions">
+      <button id="reel-json" disabled>下载抄录报告 JSON</button>
+      <button id="reel-wav" disabled>下载连续绝对样点 WAV</button>
+      <button id="reel-blocks-wav" disabled>下载原数据块 WAV</button>
+    </div>
+    <p id="reel-error" role="status"></p>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

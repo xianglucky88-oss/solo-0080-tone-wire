@@ -46,6 +46,10 @@
     {
       "workflow_id": "diagnostic",
       "command": "npm run demo -- diagnostic"
+    },
+    {
+      "workflow_id": "reel",
+      "command": "npm run reel-check"
     }
   ]
 }
