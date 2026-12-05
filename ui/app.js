@@ -14,9 +14,18 @@ function load(bytes) {
   el('diag').disabled = false;
 }
 function make() {
-  generated = transmit(el('message').value, { gain: Number(el('gain').value) });
+  const options = {
+    gain: Number(el('gain').value),
+    format: el('format').value,
+    lead: Number(el('lead').value),
+    tail: Number(el('tail').value)
+  };
+  generated = transmit(el('message').value, options);
   load(generated.wave);
   el('save').disabled = false;
+  if (generated.format === 'short' && generated.padding.shrunk) {
+    el('error').textContent = `录音超过 14 秒预算：前置静音 ${generated.padding.lead} 样点原样保留，尾部静音已从请求的 ${generated.padding.requestedTail} 缩至 ${generated.padding.tail} 样点。`;
+  }
 }
 el('encode').onclick = () => attempt(make);
 el('file').onchange = async event => {

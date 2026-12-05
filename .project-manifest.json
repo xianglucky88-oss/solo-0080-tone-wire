@@ -181,6 +181,27 @@
         "packet-reader",
         "payload"
       ]
+    },
+    {
+      "id": "short",
+      "name": "抗长音短格式",
+      "entry": "ui/app.js",
+      "steps": [
+        "可选短短信格式：前导后识别位 1 尽早区分旧格式",
+        "长度、正文、校验联合 8→11 可逆受限编码，含前导尾部任一频率连现≤3",
+        "整帧符号数≤同正文旧帧 floor(1.4×)，WAV 满足 14 秒并按规则缩尾静音",
+        "收端先校验实际符号串合法性再处理长度正文与原 CRC，失败不回退旧格式"
+      ],
+      "success": "全同最长正文等五项 WAV 级验收通过（npm run verify，45 项检查）",
+      "failure": "连音超限/码字非法的录音判 illegal-frame 并拒绝，校验碰巧正确也不接受",
+      "verification": "npm run verify",
+      "module_ids": [
+        "short-code",
+        "short-reader",
+        "packet-reader",
+        "source",
+        "padding"
+      ]
     }
   ],
   "modules": [
@@ -279,6 +300,14 @@
     {
       "id": "pcm-samples",
       "path": "modem/pcm-samples.js"
+    },
+    {
+      "id": "short-code",
+      "path": "modem/short-code.js"
+    },
+    {
+      "id": "short-reader",
+      "path": "modem/short-reader.js"
     }
   ],
   "complexity": {
@@ -292,7 +321,8 @@
       "truncated",
       "checksum",
       "uncertain",
-      "diagnostic"
+      "diagnostic",
+      "short"
     ]
   }
 }

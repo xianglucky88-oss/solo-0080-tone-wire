@@ -2,6 +2,7 @@
 /dist/
 /build/
 /coverage/
+/verify-out/
 *.tsbuildinfo
 
 # Local dependencies, caches, and logs
