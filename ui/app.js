@@ -4,13 +4,25 @@ import { offerPlayback } from './wave-player.js';
 import { drawWave } from './overview.js';
 import { download } from './download.js';
 import { showResult } from './result.js';
+import { showRecheck } from './recheck.js';
 const el = id => document.getElementById(id);
-let generated, latest;
+let generated, latest, currentBuffer, observations = {};
+function refreshRecheck() {
+  if (!currentBuffer) return;
+  showRecheck(el('recheck'), currentBuffer, observations);
+  el('rc-observations').textContent = Object.keys(observations).length
+    ? `已填回：${Object.entries(observations).sort((a, b) => Number(a[0]) - Number(b[0]))
+      .map(([position, value]) => `#${position}=${value}`).join('，')}`
+    : '尚未填回核对结果。';
+}
 function load(bytes) {
   latest = receive(bytes);
+  currentBuffer = bytes;
+  observations = {};
   offerPlayback(el('player'), bytes);
   drawWave(el('scope'), latest.samples, latest.diagnostics.start);
   showResult(el('result'), latest);
+  refreshRecheck();
   el('diag').disabled = false;
 }
 function make() {
@@ -34,4 +46,18 @@ async function attempt(action) {
   try { await action(); }
   catch (error) { el('error').textContent = error.message; }
 }
+el('rc-add').onclick = () => attempt(() => {
+  if (!currentBuffer) throw Error('请先导入或生成录音。');
+  const position = Number(el('rc-position').value);
+  if (!Number.isInteger(position) || position < 0) throw Error('符号序号必须是非负整数。');
+  const value = Number(el('rc-value').value);
+  observations[position] = value;
+  el('rc-position').value = '';
+  refreshRecheck();
+});
+el('rc-clear').onclick = () => {
+  observations = {};
+  el('rc-position').value = '';
+  refreshRecheck();
+};
 make();
