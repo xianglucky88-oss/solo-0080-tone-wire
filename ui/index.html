@@ -1,3 +1,10 @@
 <!doctype html><html lang="zh-CN"><head><base href="/ui/"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>耳线检波</title><link rel="stylesheet" href="style.css"></head><body>
-<main><h1>耳线检波</h1><section class="send"><label>测试正文 <input id="message" value="站点 04 · 收到请复核"></label><label>振幅 <input id="gain" type="number" min=".05" max="1" step=".05" value=".65"></label><button id="encode">发测试音</button><button id="save">下载测试音</button></section>
+<main><h1>耳线检波</h1>
+<section class="mode"><label>工作模式 <select id="mode"><option value="single">单路（1200/2200 Hz）</option><option value="dual">双路（甲 1200/2200 · 乙 1600/2600 Hz）</option></select></label></section>
+<section class="send" id="single-send"><label>测试正文 <input id="message" value="站点 04 · 收到请复核"></label><label>振幅 <input id="gain" type="number" min=".05" max="1" step=".05" value=".65"></label><button id="encode">发测试音</button><button id="save">下载测试音</button></section>
+<section class="send hidden" id="dual-send">
+  <div class="lane"><h3>甲路 1200/2200 Hz</h3><label>正文 <input id="dual-a-text" value="甲路报文 ALPHA"></label><label>符号偏移 <input id="dual-a-offset" type="number" min="0" step="1" value="0"></label></div>
+  <div class="lane"><h3>乙路 1600/2600 Hz</h3><label>正文 <input id="dual-b-text" value="乙路报文 BRAVO"></label><label>符号偏移 <input id="dual-b-offset" type="number" min="0" step="1" value="2"></label></div>
+  <div class="dual-actions"><button id="dual-encode">双路发码（各 0.4 峰值线性混成）</button><button id="dual-save" disabled>下载双路录音</button></div>
+</section>
 <section class="receiver"><label>导入 8 kHz 单声道录音 <input id="file" type="file" accept="audio/wav,.wav"></label><audio id="player" controls></audio><canvas id="scope" width="760" height="148" aria-label="录音波形及前导起点"></canvas><div id="result"><h2></h2><p></p><pre></pre></div><button id="diag" disabled>导出接收诊断</button><p id="error" role="status"></p></section></main><script type="module" src="app.js"></script></body></html>

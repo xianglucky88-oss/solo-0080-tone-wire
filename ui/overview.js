@@ -1,3 +1,5 @@
+import { CHANNELS } from '../modem/profile.js';
+
 export function peaks(samples, columns) {
   return Array.from({ length: columns }, (_, x) => {
     const first = Math.floor(x * samples.length / columns);
@@ -15,5 +17,22 @@ export function drawWave(canvas, samples, start) {
   if (start != null) {
     context.fillStyle = '#ffc47c';
     context.fillRect(start * width / samples.length, 0, 2, height);
+  }
+}
+
+const markerColor = { A: '#ffc47c', B: '#9db8ff' };
+export function drawDualMarkers(canvas, result) {
+  const context = canvas.getContext('2d'), { width, height } = canvas;
+  const total = result.samples.length;
+  for (const profile of CHANNELS) {
+    const color = markerColor[profile.id];
+    for (const frame of result.diagnostics.channels[profile.id].frames) {
+      context.fillStyle = color;
+      context.fillRect(frame.start * width / total, 0, 2, height);
+      if (frame.end != null) {
+        context.fillStyle = frame.status === 'valid' ? color : '#7a4a4a';
+        context.fillRect(frame.end * width / total - 1, 0, 1, height);
+      }
+    }
   }
 }
